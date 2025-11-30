@@ -1,0 +1,17 @@
+asgiref==3.8.1
+Django==4.2.26
+django-dbbackup==4.0.2
+django-environ==0.12.0
+django-prometheus==2.4.1
+django-solo==2.1.0
+djangorestframework==3.16.0
+gunicorn==23.0.0
+packaging==25.0
+pillow==11.2.1
+prometheus_client==0.23.1
+psycopg2-binary==2.9.11
+pytz==2025.2
+six==1.17.0
+sqlparse==0.5.3
+tzdata==2025.2
+whitenoise==6.11.0

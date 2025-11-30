@@ -1,0 +1,284 @@
+{% extends "base.html" %}
+{% block title %}Каталог - МАШина{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <!-- Поисковая строка -->
+    <div class="row mb-4">
+        <div class="col-md-8 mx-auto">
+            <div class="input-group">
+                <input type="text" id="searchInput" class="form-control" placeholder="Поиск по названию автомобиля или запчасти..." style="border-radius: 8px; border: 2px solid #3498db; padding: 12px;">
+                <button class="btn btn-primary" onclick="performSearch()" style="background: linear-gradient(135deg, #3498db, #2980b9); border: none; border-radius: 8px; margin-left: 10px; padding: 10px 20px;">
+                    Найти
+                </button>
+                <button class="btn btn-outline-secondary" onclick="clearSearch()" style="border-radius: 8px; margin-left: 5px; padding: 10px 20px;">
+                    Сброс
+                </button>
+            </div>
+        </div>
+    </div>
+    <form method="GET" class="mb-4 p-3 shadow" style="border-radius: 10px; background:#ffffff;">
+        <div class="row g-3">
+
+            <div class="col-md-3">
+                <label class="form-label fw-bold">Производитель</label>
+                <select name="manufacturer" class="form-select">
+                    <option value="">Все</option>
+                    {% for m in manufacturers %}
+                    <option value="{{ m.id }}" {% if request.GET.manufacturer == m.id|stringformat:"s" %}selected{% endif %}>
+                        {{ m.name }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="col-md-3">
+                <label class="form-label fw-bold">Тип кузова</label>
+                <select name="body_type" class="form-select">
+                    <option value="">Все</option>
+                    {% for bt in body_types %}
+                    <option value="{{ bt.id }}" {% if request.GET.body_type == bt.id|stringformat:"s" %}selected{% endif %}>
+                        {{ bt.name }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="col-md-2">
+                <label class="form-label fw-bold">Цена от</label>
+                <input type="number" name="price_min" class="form-control" value="{{ request.GET.price_min }}">
+            </div>
+
+            <div class="col-md-2">
+                <label class="form-label fw-bold">Цена до</label>
+                <input type="number" name="price_max" class="form-control" value="{{ request.GET.price_max }}">
+            </div>
+
+            <div class="col-md-2">
+                <label class="form-label fw-bold">Сортировать</label>
+                <select name="sort" class="form-select">
+                    <option value="">По умолчанию</option>
+                    <option value="price_asc"  {% if request.GET.sort == "price_asc" %}selected{% endif %}>Цена ↑</option>
+                    <option value="price_desc" {% if request.GET.sort == "price_desc" %}selected{% endif %}>Цена ↓</option>
+                </select>
+            </div>
+
+        </div>
+
+        <div class="text-end mt-3">
+            <button class="btn btn-primary" style="padding: 10px 25px;">Применить</button>
+            <a href="{% url 'catalog' %}" class="btn btn-secondary">Сбросить</a>
+        </div>
+    </form>
+
+    <h2 class="mb-4" style="color: #2c3e50; font-weight: 700; text-align: center;">Автомобили</h2>
+    <div class="row" id="carsSection">
+        {% for car in cars %}
+            <div class="col-md-4 mb-4 car-item" data-name="{{ car.car_model.name|lower }}">
+                <div class="card h-100 shadow" style="border: none; border-radius: 12px; background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%); transition: transform 0.3s ease;">
+                    {% if car.image %}
+                        <img src="{{ car.image.url }}" class="card-img-top card-img" alt="{{ car.car_model.name }}" style="border-radius: 12px 12px 0 0; height: 200px; object-fit: cover;">
+                    {% endif %}
+                    <div class="card-body" style="padding: 1.5rem;">
+                        <h5 class="card-title" style="color: #2c3e50; font-weight: 600;">{{ car.car_model.name }}</h5>
+                        <p class="card-text" style="color: #7f8c8d;">
+                            {{ car.car_model.description|default:car.notes|default:'Описание отсутствует'|truncatewords:15 }}
+                        </p>
+                        <p style="margin-bottom: 0.5rem;">
+                            <strong style="color: #2c3e50;">VIN:</strong> 
+                            <span style="color: #7f8c8d;">{{ car.vin }}</span>
+                        </p>
+                        <p style="margin-bottom: 0.5rem;">
+                            <strong style="color: #2c3e50;">Год:</strong> 
+                            <span style="color: #7f8c8d;">{{ car.year }}</span> | 
+                            <strong style="color: #2c3e50;">Пробег:</strong> 
+                            <span style="color: #7f8c8d;">{{ car.mileage }} км</span>
+                        </p>
+                        <p style="margin-bottom: 1rem;">
+                            <strong style="color: #2c3e50;">Цена:</strong> 
+                            <span style="color: #3498db; font-weight: bold; font-size: 1.2rem;">{{ car.price }} ₽</span>
+                        </p>
+                        <a href="{% url 'product' car.id %}" class="btn btn-primary" style="background: linear-gradient(135deg, #3498db, #2980b9); border: none; border-radius: 8px; padding: 10px 20px; margin-right: 10px;">Подробнее</a>
+
+                        {% if car.status == 'in_stock' %}
+                            <button class="btn btn-success mt-2 add-to-cart"
+                                    data-product-id="{{ car.id }}"
+                                    data-type="car"
+                                    style="background: linear-gradient(135deg, #2ecc71, #27ae60); border: none; border-radius: 8px; padding: 10px 20px;">
+                                В корзину
+                            </button>
+                        {% else %}
+                            <p class="text-danger mt-2" style="color: #e74c3c !important; font-weight: 500;">{{ car.get_status_display }}</p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        {% empty %}
+            <p style="color: #7f8c8d; text-align: center; width: 100%;">Нет доступных автомобилей.</p>
+        {% endfor %}
+    </div>
+
+    <hr class="my-5" style="border-color: #bdc3c7;">
+
+    <h2 class="mb-4" style="color: #2c3e50; font-weight: 700; text-align: center;">Запчасти</h2>
+    <div class="row" id="partsSection">
+        {% for part in parts %}
+            <div class="col-md-4 mb-4 part-item" data-name="{{ part.name|lower }}">
+                <div class="card h-100 shadow" style="border: none; border-radius: 12px; background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%); transition: transform 0.3s ease;">
+                    <div class="card-body" style="padding: 1.5rem;">
+                        <h5 class="card-title" style="color: #2c3e50; font-weight: 600;">{{ part.name }}</h5>
+                        <p class="card-text" style="color: #7f8c8d;">
+                            <strong style="color: #2c3e50;">Модель:</strong> {{ part.car_model.name }}<br>
+                            <strong style="color: #2c3e50;">Цена:</strong> 
+                            <span style="color: #3498db; font-weight: bold;">{{ part.price }} ₽</span><br>
+                            <strong style="color: #2c3e50;">В наличии:</strong> {{ part.stock }} шт
+                        </p>
+                        <a href="{% url 'part_detail' part.id %}" class="btn btn-primary" style="background: linear-gradient(135deg, #3498db, #2980b9); border: none; border-radius: 8px; padding: 10px 20px; margin-right: 10px;">Подробнее</a>
+
+                        {% if part.stock > 0 %}
+                            <button class="btn btn-success mt-2 add-to-cart"
+                                    data-product-id="{{ part.id }}"
+                                    data-type="part"
+                                    style="background: linear-gradient(135deg, #2ecc71, #27ae60); border: none; border-radius: 8px; padding: 10px 20px;">
+                                В корзину
+                            </button>
+                        {% else %}
+                            <p class="text-danger mt-2" style="color: #e74c3c !important; font-weight: 500;">Нет в наличии</p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        {% empty %}
+            <p style="color: #7f8c8d; text-align: center; width: 100%;">Запчастей пока нет.</p>
+        {% endfor %}
+    </div>
+</div>
+
+<script>
+// Функция поиска
+function performSearch() {
+    const searchTerm = document.getElementById('searchInput').value.toLowerCase().trim();
+    
+    if (searchTerm === '') {
+        clearSearch();
+        return;
+    }
+    
+    // Поиск по автомобилям
+    const carItems = document.querySelectorAll('.car-item');
+    let carsFound = false;
+    
+    carItems.forEach(item => {
+        const carName = item.getAttribute('data-name');
+        if (carName.includes(searchTerm)) {
+            item.style.display = 'block';
+            carsFound = true;
+        } else {
+            item.style.display = 'none';
+        }
+    });
+    
+    // Поиск по запчастям
+    const partItems = document.querySelectorAll('.part-item');
+    let partsFound = false;
+    
+    partItems.forEach(item => {
+        const partName = item.getAttribute('data-name');
+        if (partName.includes(searchTerm)) {
+            item.style.display = 'block';
+            partsFound = true;
+        } else {
+            item.style.display = 'none';
+        }
+    });
+    
+    // Показать/скрыть заголовки секций
+    document.getElementById('carsSection').style.display = carsFound ? 'flex' : 'none';
+    document.getElementById('partsSection').style.display = partsFound ? 'flex' : 'none';
+    
+    // Если ничего не найдено
+    if (!carsFound && !partsFound) {
+        showNoResultsMessage();
+    }
+}
+
+// Функция сброса поиска
+function clearSearch() {
+    document.getElementById('searchInput').value = '';
+    
+    // Показать все элементы
+    const allItems = document.querySelectorAll('.car-item, .part-item');
+    allItems.forEach(item => {
+        item.style.display = 'block';
+    });
+    
+    // Показать все секции
+    document.getElementById('carsSection').style.display = 'flex';
+    document.getElementById('partsSection').style.display = 'flex';
+    
+    // Убрать сообщение "ничего не найдено"
+    hideNoResultsMessage();
+}
+
+// Функция показа сообщения "ничего не найдено"
+function showNoResultsMessage() {
+    let message = document.getElementById('noResultsMessage');
+    if (!message) {
+        message = document.createElement('div');
+        message.id = 'noResultsMessage';
+        message.className = 'alert alert-info text-center';
+        message.style.margin = '20px 0';
+        message.innerHTML = '<strong>Ничего не найдено</strong><br>Попробуйте изменить поисковый запрос';
+        document.querySelector('.container').insertBefore(message, document.getElementById('carsSection'));
+    }
+}
+
+// Функция скрытия сообщения "ничего не найдено"
+function hideNoResultsMessage() {
+    const message = document.getElementById('noResultsMessage');
+    if (message) {
+        message.remove();
+    }
+}
+
+// Поиск при нажатии Enter
+document.getElementById('searchInput').addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') {
+        performSearch();
+    }
+});
+
+// Обработчик для кнопок "В корзину"
+document.querySelectorAll(".add-to-cart").forEach(btn => {
+    btn.addEventListener("click", () => {
+        const id = btn.dataset.productId;
+        const type = btn.dataset.type;
+
+        fetch("/add-to-cart/", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/x-www-form-urlencoded",
+                "X-CSRFToken": "{{ csrf_token }}"
+            },
+            body: `product_id=${id}&type=${type}`
+        })
+        .then(r => r.json())
+        .then(d => {
+            if (d.status === "success") alert("Добавлено в корзину");
+            else alert(d.message);
+        });
+    });
+});
+</script>
+
+<style>
+    .card:hover {
+        transform: translateY(-5px);
+    }
+    
+    .row {
+        display: flex;
+        flex-wrap: wrap;
+    }
+</style>
+{% endblock %}

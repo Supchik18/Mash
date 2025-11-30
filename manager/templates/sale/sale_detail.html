@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}Продажа #{{ sale.pk }}{% endblock %}
+{% block header %}{% include 'includes/header_manager.html' %}{% endblock %}
+{% block content %}
+<div class="container">
+    <h1 class="my-4">Продажа #{{ sale.pk }}</h1>
+    <p><strong>Клиент:</strong> {{ sale.customer.get_full_name|default:sale.customer.name }}</p>
+    <p><strong>Дата:</strong> {{ sale.date|date:'SHORT_DATETIME_FORMAT' }}</p>
+    <p><strong>Статус:</strong> {{ sale.get_status_display }}</p>
+    <p><strong>Сумма:</strong> {{ sale.total_amount }}</p>
+
+    <h3 class="mt-4">Элементы продажи</h3>
+    {% if sale.items.all %}
+    <ul class="list-group mb-3">
+        {% for item in sale.items.all %}
+        <li class="list-group-item">{{ item.car.vin }} — {{ item.car.car_model.name }} (Цена: {{ item.price }})</li>
+        {% endfor %}
+    </ul>
+    {% else %}
+        <p class="text-muted">Элементы продажи не найдены.</p>
+    {% endif %}
+
+    <a href="{% url 'sale_update' sale.pk %}" class="btn btn-warning">Редактировать</a>
+    <a href="{% url 'sale_delete' sale.pk %}" class="btn btn-danger">Удалить</a>
+    <a href="{% url 'sale_list' %}" class="btn btn-secondary">Назад к списку</a>
+</div>
+{% endblock %}

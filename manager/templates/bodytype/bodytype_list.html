@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block title %}Типы кузова{% endblock %}
+{% block header %}
+    {% include 'includes/header_manager.html' %}
+{% endblock %}
+{% block content %}
+<div class="container">
+    <h1 class="my-4">Типы кузова</h1>
+    <div class="row mb-3">
+        <div class="col-md-6">
+            <form method="get" class="input-group">
+                <input type="text" name="search" class="form-control" placeholder="Поиск по названию" value="{{ request.GET.search }}">
+                <button type="submit" class="btn btn-primary">Найти</button>
+                <a href="{% url 'bodytype_list' %}" class="btn btn-secondary">Сбросить</a>
+            </form>
+        </div>
+        <div class="col-md-6 text-end">
+            <a href="{% url 'bodytype_create' %}" class="btn btn-primary">Добавить тип кузова</a>
+            <div class="dropdown d-inline-block">
+                <button class="btn btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown">Сортировать</button>
+                <ul class="dropdown-menu">
+                    <li><a class="dropdown-item" href="?sort=name">По имени (A-Z)</a></li>
+                    <li><a class="dropdown-item" href="?sort=-name">По имени (Z-A)</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    {% if bodytypes %}
+        <div class="row">
+            {% for bodytype in bodytypes %}
+            <div class="col-md-4">
+                <div class="card mb-3">
+                    <div class="card-body">
+                        <h5 class="card-title"><a href="{% url 'bodytype_detail' bodytype.pk %}">{{ bodytype.name }}</a></h5>
+                        <p class="card-text">{{ bodytype.description|default:'—' }}</p>
+                        <a href="{% url 'bodytype_update' bodytype.pk %}" class="btn btn-warning btn-sm">Редактировать</a>
+                        <a href="{% url 'bodytype_delete' bodytype.pk %}" class="btn btn-danger btn-sm">Удалить</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="alert alert-info">Типы кузова отсутствуют.</p>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}Удалить модель{% endblock %}
+{% block header %}{% include 'includes/header_manager.html' %}{% endblock %}
+{% block content %}
+<div class="container">
+    <h1 class="my-4">Удалить модель</h1>
+    <p>Вы уверены, что хотите удалить модель "{{ object.name }}"?</p>
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">Да, удалить</button>
+        <a href="{% url 'car_model_detail' object.pk %}" class="btn btn-secondary">Отмена</a>
+    </form>
+</div>
+{% endblock %}

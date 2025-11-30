@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}Элементы продаж{% endblock %}
+{% block header %}{% include 'includes/header_manager.html' %}{% endblock %}
+{% block content %}
+<div class="container">
+    <h1 class="my-4">Элементы продаж</h1>
+    <div class="mb-3 text-end">
+        <a href="{% url 'sale_item_create' %}" class="btn btn-primary">Добавить элемент</a>
+    </div>
+
+    {% if items %}
+    <div class="list-group">
+        {% for item in items %}
+        <div class="list-group-item">
+            <div class="d-flex w-100 justify-content-between">
+                <h5>{{ item.car.vin }} — {{ item.car.car_model.name }}</h5>
+                <small>Цена: {{ item.price }}</small>
+            </div>
+            <p class="mb-1">Продажа: <a href="{% url 'sale_detail' item.sale.pk %}">#{{ item.sale.pk }}</a></p>
+            <a href="{% url 'sale_item_update' item.pk %}" class="btn btn-sm btn-warning">Редактировать</a>
+            <a href="{% url 'sale_item_delete' item.pk %}" class="btn btn-sm btn-danger">Удалить</a>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+        <p class="alert alert-info">Элементы продаж отсутствуют.</p>
+    {% endif %}
+</div>
+{% endblock %}

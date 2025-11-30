@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}Элемент продажи{% endblock %}
+{% block header %}{% include 'includes/header_manager.html' %}{% endblock %}
+{% block content %}
+<div class="container">
+    <h1 class="my-4">Элемент продажи</h1>
+    <p><strong>Автомобиль:</strong> {{ item.car.vin }} — {{ item.car.car_model.name }}</p>
+    <p><strong>Продажа:</strong> <a href="{% url 'sale_detail' item.sale.pk %}">#{{ item.sale.pk }}</a></p>
+    <p><strong>Цена:</strong> {{ item.price }}</p>
+
+    <a href="{% url 'sale_item_update' item.pk %}" class="btn btn-warning">Редактировать</a>
+    <a href="{% url 'sale_item_delete' item.pk %}" class="btn btn-danger">Удалить</a>
+    <a href="{% url 'sale_item_list' %}" class="btn btn-secondary">Назад к списку</a>
+</div>
+{% endblock %}

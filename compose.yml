@@ -1,0 +1,42 @@
+services:
+  db:
+    image: postgres
+    restart: always
+    environment:
+      POSTGRES_PASSWORD: admin
+      POSTGRES_USER: admin
+      POSTGRES_DB: carshop
+    ports:
+     - 5432:5432
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U admin -d carshop"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    volumes:
+      - "pgdata:/var/lib/postgresql"
+
+  adminer:
+    image: adminer
+    restart: always
+    ports:
+      - 8082:8080
+    depends_on:
+      db:
+        condition: service_healthy
+
+  carshop:
+    build: .
+    ports:
+      - 8083:8000
+    # depends_on:
+    #   db:
+    #     condition: service_healthy
+    volumes:
+      - "carshopdata:/app/media"
+      - ./backups:/app/backups
+
+volumes:
+  pgdata:
+  carshopdata:

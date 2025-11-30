@@ -1,0 +1,12 @@
+__pycache__/Ы
+
+*.docx
+*.pdf
+
+venv/
+.env
+
+.cache/
+.coverage
+
+.ipynb_checkpoints

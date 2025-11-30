@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}Запись обслуживания{% endblock %}
+{% block header %}{% include 'includes/header_manager.html' %}{% endblock %}
+{% block content %}
+<div class="container">
+    <h1 class="my-4">{{ record.title }} — {{ record.car.vin }}</h1>
+    <p><strong>Дата:</strong> {{ record.date|date:'SHORT_DATE_FORMAT' }}</p>
+    <p><strong>Описание:</strong> {{ record.description|linebreaksbr }}</p>
+    <p><strong>Стоимость:</strong> {{ record.cost }}</p>
+
+    <a href="{% url 'service_record_update' record.pk %}" class="btn btn-warning">Редактировать</a>
+    <a href="{% url 'service_record_delete' record.pk %}" class="btn btn-danger">Удалить</a>
+    <a href="{% url 'service_record_list' %}" class="btn btn-secondary">Назад к списку</a>
+</div>
+{% endblock %}

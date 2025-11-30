@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% load static %}
+
+{% block title %}{% if product.car_model %}{{ product.car_model.name }} - МАШина{% else %}{{ product.name }} - МАШина{% endif %}{% endblock %}
+
+{% block content %}
+<style>
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 20px;
+    }
+    
+    .breadcrumb {
+        margin-bottom: 30px;
+        padding: 15px 0;
+    }
+    
+    .breadcrumb-nav {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: #7f8c8d;
+        font-size: 0.9rem;
+    }
+    
+    .breadcrumb-nav a {
+        color: var(--accent-color);
+        text-decoration: none;
+        transition: var(--transition);
+    }
+    
+    .breadcrumb-nav a:hover {
+        color: var(--accent-hover);
+        text-decoration: underline;
+    }
+    
+    .breadcrumb-separator {
+        color: #bdc3c7;
+    }
+</style>
+
+<div class="container my-5">
+    <!-- Хлебные крошки -->
+    <nav class="breadcrumb">
+        <div class="breadcrumb-nav">
+            <a href="/">Главная</a>
+            <span class="breadcrumb-separator">/</span>
+            <a href="/catalog/">Каталог</a>
+            <span class="breadcrumb-separator">/</span>
+            <span>{% if product.car_model %}{{ product.car_model.name }}{% else %}{{ product.name }}{% endif %}</span>
+        </div>
+    </nav>
+    
+    <!-- Детали товара -->
+    <section class="product-detail-section">
+        {% include 'includes/product_detail.html' with product=product %}
+    </section>
+</div>
+{% endblock %}

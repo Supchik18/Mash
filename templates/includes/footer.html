@@ -1,0 +1,523 @@
+<footer class="footer">
+    <div class="footer-main">
+        <div class="container">
+            <div class="footer-grid">
+                <!-- Бренд и описание -->
+                <div class="footer-brand">
+                    <div class="brand-logo">
+                        <span class="logo-icon">🚗</span>
+                        <span class="logo-text">МАШина</span>
+                    </div>
+                    <p class="brand-tagline">
+                        Ваш надежный партнер в мире автомобилей и запчастей. 
+                        Качество, надёжность и выгодные цены.
+                    </p>
+                    <div class="social-links">
+                        <a href="#" class="social-link" aria-label="ВКонтакте">
+                            <span class="social-icon">📘</span>
+                        </a>
+                        <a href="#" class="social-link" aria-label="Telegram">
+                            <span class="social-icon">📱</span>
+                        </a>
+                        <a href="#" class="social-link" aria-label="YouTube">
+                            <span class="social-icon">📺</span>
+                        </a>
+                        <a href="#" class="social-link" aria-label="Instagram">
+                            <span class="social-icon">📷</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Навигация -->
+                <div class="footer-nav">
+                    <h3 class="nav-title">Навигация</h3>
+                    <ul class="nav-links">
+                        <li class="nav-item">
+                            <a href="{% url 'home' %}" class="nav-link">
+                                <span class="link-icon">🏠</span>
+                                Главная
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="/catalog/" class="nav-link">
+                                <span class="link-icon">📦</span>
+                                Каталог
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="/about/" class="nav-link">
+                                <span class="link-icon">ℹ️</span>
+                                О компании
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="/contact/" class="nav-link">
+                                <span class="link-icon">📞</span>
+                                Контакты
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Категории -->
+                <div class="footer-categories">
+                    <h3 class="categories-title">Категории</h3>
+                    <ul class="categories-links">
+                        <li class="category-item">
+                            <a href="/catalog/?type=car" class="category-link">
+                                <span class="category-icon">🚗</span>
+                                Автомобили
+                            </a>
+                        </li>
+                        <li class="category-item">
+                            <a href="/catalog/?type=part" class="category-link">
+                                <span class="category-icon">🔧</span>
+                                Запчасти
+                            </a>
+                        </li>
+                        <li class="category-item">
+                            <a href="/catalog/?category=engine" class="category-link">
+                                <span class="category-icon">⚙️</span>
+                                Двигатели
+                            </a>
+                        </li>
+                        <li class="category-item">
+                            <a href="/catalog/?category=accessories" class="category-link">
+                                <span class="category-icon">🎨</span>
+                                Аксессуары
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Контакты -->
+                <div class="footer-contacts">
+                    <h3 class="contacts-title">Контакты</h3>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <span class="contact-icon">📞</span>
+                            <div class="contact-details">
+                                <span class="contact-label">Телефон</span>
+                                <a href="tel:+78001234567" class="contact-value">+7 (800) 123-45-67</a>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <span class="contact-icon">✉️</span>
+                            <div class="contact-details">
+                                <span class="contact-label">Email</span>
+                                <a href="mailto:info@mashina.ru" class="contact-value">info@mashina.ru</a>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <span class="contact-icon">📍</span>
+                            <div class="contact-details">
+                                <span class="contact-label">Адрес</span>
+                                <span class="contact-value">г. Москва, ул. Автомобильная, д. 15</span>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <span class="contact-icon">🕒</span>
+                            <div class="contact-details">
+                                <span class="contact-label">Часы работы</span>
+                                <span class="contact-value">Пн-Пт: 9:00-20:00</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Нижняя часть футера -->
+    <div class="footer-bottom">
+        <div class="container">
+            <div class="footer-bottom-content">
+                <div class="copyright">
+                    © 2024 МАШина. Все права защищены.
+                </div>
+                <div class="footer-links">
+                    <a href="/privacy/" class="footer-link">Политика конфиденциальности</a>
+                    <a href="/terms/" class="footer-link">Условия использования</a>
+                    <a href="/sitemap/" class="footer-link">Карта сайта</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<style>
+    :root {
+        --primary-color: #FDF4E3;
+        --accent-color: #3498db;
+        --accent-hover: #2980b9;
+        --text-color: #2c3e50;
+        --text-light: #7f8c8d;
+        --bg-dark: #2c3e50;
+        --bg-darker: #1a252f;
+        --border-color: #34495e;
+        --transition: all 0.3s ease;
+    }
+
+    .footer {
+        background: linear-gradient(135deg, var(--bg-dark) 0%, var(--bg-darker) 100%);
+        color: white;
+        margin-top: auto;
+    }
+
+    .footer-main {
+        padding: 60px 0 40px;
+    }
+
+    .footer-grid {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr 1.5fr;
+        gap: 40px;
+    }
+
+    @media (max-width: 1024px) {
+        .footer-grid {
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .footer-grid {
+            grid-template-columns: 1fr;
+            gap: 30px;
+        }
+    }
+
+    /* Бренд */
+    .footer-brand {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .brand-logo {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 1.8rem;
+        font-weight: 700;
+    }
+
+    .logo-icon {
+        font-size: 2.2rem;
+        animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+        0%, 20%, 50%, 80%, 100% {
+            transform: translateY(0);
+        }
+        40% {
+            transform: translateY(-5px);
+        }
+        60% {
+            transform: translateY(-3px);
+        }
+    }
+
+    .brand-tagline {
+        color: #bdc3c7;
+        line-height: 1.6;
+        font-size: 1rem;
+        max-width: 300px;
+    }
+
+    .social-links {
+        display: flex;
+        gap: 15px;
+    }
+
+    .social-link {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 50%;
+        transition: var(--transition);
+        text-decoration: none;
+    }
+
+    .social-link:hover {
+        background: var(--accent-color);
+        transform: translateY(-3px);
+        box-shadow: 0 5px 15px rgba(52, 152, 219, 0.4);
+    }
+
+    .social-icon {
+        font-size: 1.2rem;
+    }
+
+    /* Навигация */
+    .footer-nav,
+    .footer-categories,
+    .footer-contacts {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .nav-title,
+    .categories-title,
+    .contacts-title {
+        font-size: 1.2rem;
+        font-weight: 600;
+        margin-bottom: 10px;
+        position: relative;
+        padding-bottom: 10px;
+    }
+
+    .nav-title::after,
+    .categories-title::after,
+    .contacts-title::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 40px;
+        height: 2px;
+        background: var(--accent-color);
+        border-radius: 1px;
+    }
+
+    .nav-links,
+    .categories-links {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .nav-item,
+    .category-item {
+        display: flex;
+        align-items: center;
+    }
+
+    .nav-link,
+    .category-link {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: #bdc3c7;
+        text-decoration: none;
+        transition: var(--transition);
+        padding: 8px 0;
+        width: 100%;
+    }
+
+    .nav-link:hover,
+    .category-link:hover {
+        color: white;
+        transform: translateX(5px);
+    }
+
+    .link-icon,
+    .category-icon {
+        width: 20px;
+        text-align: center;
+        font-size: 1rem;
+    }
+
+    /* Контакты */
+    .contact-info {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .contact-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .contact-icon {
+        width: 20px;
+        text-align: center;
+        font-size: 1rem;
+        margin-top: 2px;
+        flex-shrink: 0;
+    }
+
+    .contact-details {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+    }
+
+    .contact-label {
+        font-size: 0.85rem;
+        color: #95a5a6;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .contact-value {
+        color: #ecf0f1;
+        text-decoration: none;
+        transition: var(--transition);
+        font-weight: 500;
+    }
+
+    .contact-value:hover {
+        color: var(--accent-color);
+    }
+
+    /* Нижняя часть */
+    .footer-bottom {
+        border-top: 1px solid var(--border-color);
+        padding: 25px 0;
+        background: rgba(0, 0, 0, 0.2);
+    }
+
+    .footer-bottom-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    @media (max-width: 768px) {
+        .footer-bottom-content {
+            flex-direction: column;
+            gap: 15px;
+            text-align: center;
+        }
+    }
+
+    .copyright {
+        color: #95a5a6;
+        font-size: 0.9rem;
+    }
+
+    .footer-links {
+        display: flex;
+        gap: 25px;
+    }
+
+    @media (max-width: 480px) {
+        .footer-links {
+            flex-direction: column;
+            gap: 10px;
+        }
+    }
+
+    .footer-link {
+        color: #95a5a6;
+        text-decoration: none;
+        font-size: 0.9rem;
+        transition: var(--transition);
+    }
+
+    .footer-link:hover {
+        color: var(--accent-color);
+    }
+
+    /* Анимации */
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .footer-brand,
+    .footer-nav,
+    .footer-categories,
+    .footer-contacts {
+        animation: fadeInUp 0.6s ease;
+    }
+
+    .footer-brand { animation-delay: 0.1s; }
+    .footer-nav { animation-delay: 0.2s; }
+    .footer-categories { animation-delay: 0.3s; }
+    .footer-contacts { animation-delay: 0.4s; }
+
+    /* Дополнительные стили для иконок */
+    .social-link,
+    .nav-link,
+    .category-link,
+    .footer-link {
+        position: relative;
+        overflow: hidden;
+    }
+
+    .social-link::before,
+    .nav-link::before,
+    .category-link::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+        transition: left 0.5s;
+    }
+
+    .social-link:hover::before,
+    .nav-link:hover::before,
+    .category-link:hover::before {
+        left: 100%;
+    }
+</style>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Анимация при наведении на социальные иконки
+        const socialLinks = document.querySelectorAll('.social-link');
+        socialLinks.forEach(link => {
+            link.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-3px)';
+            });
+            
+            link.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+
+        // Анимация при наведении на навигационные ссылки
+        const navLinks = document.querySelectorAll('.nav-link, .category-link');
+        navLinks.forEach(link => {
+            link.addEventListener('mouseenter', function() {
+                const icon = this.querySelector('.link-icon, .category-icon');
+                if (icon) {
+                    icon.style.transform = 'scale(1.2)';
+                }
+            });
+            
+            link.addEventListener('mouseleave', function() {
+                const icon = this.querySelector('.link-icon, .category-icon');
+                if (icon) {
+                    icon.style.transform = 'scale(1)';
+                }
+            });
+        });
+
+        // Плавная прокрутка для якорных ссылок
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    });
+</script>

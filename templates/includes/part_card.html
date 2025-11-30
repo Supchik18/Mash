@@ -1,0 +1,25 @@
+<div class="col-md-4 mb-4">
+    <div class="card h-100 shadow" style="border: none; border-radius: 12px; background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);">
+        <div class="card-body" style="padding: 1.5rem;">
+            <h5 class="card-title" style="color: #2c3e50; font-weight: 600;">{{ part.name }}</h5>
+            <p class="card-text" style="color: #7f8c8d;">
+                <strong style="color: #2c3e50;">Модель:</strong> {{ part.car_model.name }}<br>
+                <strong style="color: #2c3e50;">Цена:</strong> 
+                <span style="color: #3498db; font-weight: bold;">{{ part.price }} ₽</span><br>
+                <strong style="color: #2c3e50;">В наличии:</strong> {{ part.stock }} шт
+            </p>
+            <a href="{% url 'part_detail' part.id %}" class="btn btn-primary" style="background: linear-gradient(135deg, #3498db, #2980b9); border: none; border-radius: 8px; padding: 10px 20px; margin-right: 10px;">Подробнее</a>
+
+            {% if part.stock > 0 %}
+                <button class="btn btn-success mt-2 add-to-cart"
+                        data-product-id="{{ part.id }}"
+                        data-type="part"
+                        style="background: linear-gradient(135deg, #2ecc71, #27ae60); border: none; border-radius: 8px; padding: 10px 20px;">
+                    В корзину
+                </button>
+            {% else %}
+                <p class="text-danger mt-2" style="color: #e74c3c !important; font-weight: 500;">Нет в наличии</p>
+            {% endif %}
+        </div>
+    </div>
+</div>

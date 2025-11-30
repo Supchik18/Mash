@@ -1,0 +1,39 @@
+<div class="col-md-4 mb-4">
+    <div class="card h-100 shadow" style="border: none; border-radius: 12px; background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);">
+        {% if car.image %}
+            <img src="{{ car.image.url }}" class="card-img-top card-img" alt="{{ car.car_model.name }}" style="border-radius: 12px 12px 0 0; height: 200px; object-fit: cover;">
+        {% endif %}
+        <div class="card-body" style="padding: 1.5rem;">
+            <h5 class="card-title" style="color: #2c3e50; font-weight: 600;">{{ car.car_model.name }}</h5>
+            <p class="card-text" style="color: #7f8c8d;">
+                {{ car.car_model.description|default:car.notes|default:'Описание отсутствует'|truncatewords:15 }}
+            </p>
+            <p style="margin-bottom: 0.5rem;">
+                <strong style="color: #2c3e50;">VIN:</strong> 
+                <span style="color: #7f8c8d;">{{ car.vin }}</span>
+            </p>
+            <p style="margin-bottom: 0.5rem;">
+                <strong style="color: #2c3e50;">Год:</strong> 
+                <span style="color: #7f8c8d;">{{ car.year }}</span> | 
+                <strong style="color: #2c3e50;">Пробег:</strong> 
+                <span style="color: #7f8c8d;">{{ car.mileage }} км</span>
+            </p>
+            <p style="margin-bottom: 1rem;">
+                <strong style="color: #2c3e50;">Цена:</strong> 
+                <span style="color: #3498db; font-weight: bold; font-size: 1.2rem;">{{ car.price }} ₽</span>
+            </p>
+            <a href="{% url 'product' car.id %}" class="btn btn-primary" style="background: linear-gradient(135deg, #3498db, #2980b9); border: none; border-radius: 8px; padding: 10px 20px; margin-right: 10px;">Подробнее</a>
+
+            {% if car.status == 'in_stock' %}
+                <button class="btn btn-success mt-2 add-to-cart"
+                        data-product-id="{{ car.id }}"
+                        data-type="car"
+                        style="background: linear-gradient(135deg, #2ecc71, #27ae60); border: none; border-radius: 8px; padding: 10px 20px;">
+                    В корзину
+                </button>
+            {% else %}
+                <p class="text-danger mt-2" style="color: #e74c3c !important; font-weight: 500;">{{ car.get_status_display }}</p>
+            {% endif %}
+        </div>
+    </div>
+</div>

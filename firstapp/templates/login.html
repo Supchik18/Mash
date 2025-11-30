@@ -1,0 +1,453 @@
+{% extends 'base.html' %}
+{% block title %}Вход - МАШина{% endblock %}
+{% block content %}
+<style>
+    :root {
+        --primary-color: #FDF4E3;
+        --accent-color: #3498db;
+        --accent-hover: #2980b9;
+        --text-color: #2c3e50;
+        --light-gray: #f8f9fa;
+        --border-color: #e9ecef;
+        --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        --transition: all 0.3s ease;
+        --gradient: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+    }
+    
+    body {
+        background-color: var(--primary-color);
+        color: var(--text-color);
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+    }
+    
+    .login-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 20px;
+        width: 100%;
+    }
+    
+    .login-wrapper {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        min-height: 600px;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+    }
+    
+    @media (max-width: 768px) {
+        .login-wrapper {
+            grid-template-columns: 1fr;
+        }
+        
+        .login-hero {
+            display: none;
+        }
+    }
+    
+    .login-form-section {
+        background: white;
+        padding: 60px 40px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+    
+    .login-hero {
+        background: var(--gradient);
+        padding: 60px 40px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        color: white;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .login-hero::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" opacity="0.1"><path d="M500,250c138,0,250,112,250,250S638,750,500,750S250,638,250,500S362,250,500,250z" fill="white"/></svg>') no-repeat center;
+        background-size: cover;
+    }
+    
+    .hero-content {
+        position: relative;
+        z-index: 2;
+    }
+    
+    .hero-car {
+        font-size: 4rem;
+        margin-bottom: 20px;
+        animation: float 3s ease-in-out infinite;
+    }
+    
+    @keyframes float {
+        0%, 100% {
+            transform: translateY(0px);
+        }
+        50% {
+            transform: translateY(-10px);
+        }
+    }
+    
+    .hero-title {
+        font-size: 2rem;
+        font-weight: 700;
+        margin-bottom: 15px;
+    }
+    
+    .hero-subtitle {
+        font-size: 1.1rem;
+        opacity: 0.9;
+        line-height: 1.6;
+    }
+    
+    .form-title {
+        font-size: 2.2rem;
+        font-weight: 700;
+        margin-bottom: 10px;
+        color: var(--text-color);
+        text-align: center;
+    }
+    
+    .form-subtitle {
+        text-align: center;
+        color: #7f8c8d;
+        margin-bottom: 40px;
+        font-size: 1.1rem;
+    }
+    
+    .login-form {
+        max-width: 400px;
+        margin: 0 auto;
+        width: 100%;
+    }
+    
+    .form-group {
+        margin-bottom: 25px;
+        position: relative;
+    }
+    
+    .form-label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 600;
+        color: var(--text-color);
+        transition: var(--transition);
+    }
+    
+    .form-control {
+        width: 100%;
+        padding: 14px 16px;
+        border: 2px solid var(--border-color);
+        border-radius: 10px;
+        font-size: 16px;
+        transition: var(--transition);
+        background-color: white;
+        font-family: inherit;
+    }
+    
+    .form-control:focus {
+        outline: none;
+        border-color: var(--accent-color);
+        box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+        transform: translateY(-2px);
+    }
+    
+    .form-control:hover {
+        border-color: #bdc3c7;
+    }
+    
+    .error-message {
+        color: #e74c3c;
+        font-size: 14px;
+        margin-top: 5px;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        animation: shake 0.5s ease-in-out;
+    }
+    
+    @keyframes shake {
+        0%, 100% { transform: translateX(0); }
+        25% { transform: translateX(-5px); }
+        75% { transform: translateX(5px); }
+    }
+    
+    .btn {
+        padding: 15px 30px;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: var(--transition);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        font-size: 16px;
+        width: 100%;
+        margin-top: 10px;
+    }
+    
+    .btn-primary {
+        background: var(--gradient);
+        color: white;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .btn-primary:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(52, 152, 219, 0.4);
+    }
+    
+    .btn-primary:active {
+        transform: translateY(-1px);
+    }
+    
+    .btn-primary::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+        transition: left 0.5s;
+    }
+    
+    .btn-primary:hover::before {
+        left: 100%;
+    }
+    
+    .register-link {
+        text-align: center;
+        margin-top: 30px;
+        color: #7f8c8d;
+    }
+    
+    .register-link a {
+        color: var(--accent-color);
+        text-decoration: none;
+        font-weight: 600;
+        transition: var(--transition);
+    }
+    
+    .register-link a:hover {
+        color: var(--accent-hover);
+        text-decoration: underline;
+    }
+    
+    .floating-label {
+        position: absolute;
+        top: -10px;
+        left: 12px;
+        background: white;
+        padding: 0 8px;
+        font-size: 12px;
+        color: var(--accent-color);
+        font-weight: 600;
+        opacity: 0;
+        transition: var(--transition);
+    }
+    
+    .form-control:focus + .floating-label {
+        opacity: 1;
+    }
+    
+    .form-icon {
+        position: absolute;
+        right: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #bdc3c7;
+        transition: var(--transition);
+    }
+    
+    .form-control:focus ~ .form-icon {
+        color: var(--accent-color);
+    }
+    
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    
+    .login-form-section {
+        animation: fadeInUp 0.6s ease;
+    }
+    
+    .login-hero {
+        animation: fadeInUp 0.6s ease 0.2s both;
+    }
+    
+    .features-list {
+        margin-top: 30px;
+        text-align: left;
+    }
+    
+    .feature-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 15px;
+        font-size: 0.95rem;
+    }
+    
+    .feature-icon {
+        width: 20px;
+        height: 20px;
+        background: rgba(255,255,255,0.2);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 12px;
+    }
+</style>
+
+<div class="login-container">
+    <div class="login-wrapper">
+        <!-- Левая часть - Форма -->
+        <div class="login-form-section">
+            <h1 class="form-title">Вход в аккаунт</h1>
+            <p class="form-subtitle">Войдите, чтобы управлять своими заказами</p>
+            
+            <form method="post" class="login-form">
+                {% csrf_token %}
+                {% for field in form %}
+                    <div class="form-group">
+                        <label for="{{ field.id_for_label }}" class="form-label">
+                            {{ field.label }}
+                        </label>
+                        <div style="position: relative;">
+                            {{ field }}
+                            <span class="form-icon">
+                                {% if field.name == 'username' %}👤{% endif %}
+                                {% if field.name == 'password' %}🔒{% endif %}
+                            </span>
+                        </div>
+                        <span class="floating-label">{{ field.label }}</span>
+                        {% if field.errors %}
+                            <div class="error-message">
+                                <span>⚠️</span> {{ field.errors }}
+                            </div>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+                
+                <button type="submit" class="btn btn-primary">
+                    <span>🚀</span> Войти в аккаунт
+                </button>
+                
+                <div class="register-link">
+                    <p>Нет аккаунта? <a href="{% url 'register' %}">Зарегистрироваться</a></p>
+                </div>
+            </form>
+        </div>
+        
+        <!-- Правая часть - Герой -->
+        <div class="login-hero">
+            <div class="hero-content">
+                <div class="hero-car">🚗</div>
+                <h2 class="hero-title">С возвращением в МАШина!</h2>
+                <p class="hero-subtitle">
+                    Ваш надежный партнер в мире автомобилей и запчастей. 
+                    Войдите, чтобы получить доступ к персональным скидкам и истории заказов.
+                </p>
+                
+                <div class="features-list">
+                    <div class="feature-item">
+                        <span class="feature-icon">✓</span>
+                        <span>Доступ к истории заказов</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">✓</span>
+                        <span>Персональные скидки</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">✓</span>
+                        <span>Быстрое оформление заказов</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">✓</span>
+                        <span>Отслеживание доставки</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Добавляем классы для стилизации полей формы
+    document.querySelectorAll('.form-control').forEach(input => {
+        // Добавляем стандартные классы к полям ввода
+        input.classList.add('form-control');
+        
+        // Анимация при фокусе
+        input.addEventListener('focus', function() {
+            this.parentElement.classList.add('focused');
+        });
+        
+        input.addEventListener('blur', function() {
+            if (this.value === '') {
+                this.parentElement.classList.remove('focused');
+            }
+        });
+        
+        // Проверяем заполненные поля при загрузке
+        if (input.value !== '') {
+            input.parentElement.classList.add('focused');
+        }
+    });
+    
+    // Анимация отправки формы
+    document.querySelector('.login-form').addEventListener('submit', function(e) {
+        const btn = this.querySelector('button[type="submit"]');
+        const originalText = btn.innerHTML;
+        
+        // Анимация загрузки
+        btn.innerHTML = '<span>⏳</span> Вход...';
+        btn.disabled = true;
+        
+        // Через 2 секунды возвращаем исходное состояние (на случай ошибки)
+        setTimeout(() => {
+            btn.innerHTML = originalText;
+            btn.disabled = false;
+        }, 2000);
+    });
+    
+    // Добавляем placeholder для лучшего UX
+    document.addEventListener('DOMContentLoaded', function() {
+        const usernameField = document.querySelector('input[type="text"]');
+        const passwordField = document.querySelector('input[type="password"]');
+        
+        if (usernameField && !usernameField.getAttribute('placeholder')) {
+            usernameField.setAttribute('placeholder', 'Введите ваш логин или email');
+        }
+        
+        if (passwordField && !passwordField.getAttribute('placeholder')) {
+            passwordField.setAttribute('placeholder', 'Введите ваш пароль');
+        }
+    });
+</script>
+{% endblock %}

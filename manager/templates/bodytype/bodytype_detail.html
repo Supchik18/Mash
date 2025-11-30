@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}Тип кузова: {{ bodytype.name }}{% endblock %}
+{% block header %}{% include 'includes/header_manager.html' %}{% endblock %}
+{% block content %}
+<div class="container">
+    <h1 class="my-4">{{ bodytype.name }}</h1>
+    <p>{{ bodytype.description|linebreaksbr }}</p>
+    <p><strong>Создан:</strong> {{ bodytype.created_at|date:'SHORT_DATETIME_FORMAT' }}</p>
+
+    <a href="{% url 'bodytype_update' bodytype.pk %}" class="btn btn-warning">Редактировать</a>
+    <a href="{% url 'bodytype_delete' bodytype.pk %}" class="btn btn-danger">Удалить</a>
+    <a href="{% url 'bodytype_list' %}" class="btn btn-secondary">Назад к списку</a>
+</div>
+{% endblock %}

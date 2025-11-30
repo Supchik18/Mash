@@ -1,0 +1,518 @@
+{% extends 'base.html' %}
+
+{% block title %}Контакты - МАШина{% endblock %}
+
+{% block content %}
+<style>
+    :root {
+        --primary-color: #FDF4E3;
+        --accent-color: #3498db;
+        --accent-hover: #2980b9;
+        --text-color: #2c3e50;
+        --light-gray: #f8f9fa;
+        --border-color: #e9ecef;
+        --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        --transition: all 0.3s ease;
+    }
+    
+    body {
+        background-color: var(--primary-color);
+        color: var(--text-color);
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 20px;
+    }
+    
+    .page-title {
+        text-align: center;
+        margin-bottom: 20px;
+        color: var(--text-color);
+        font-weight: 700;
+        position: relative;
+        padding-bottom: 15px;
+    }
+    
+    .page-title:after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 100px;
+        height: 4px;
+        background: var(--accent-color);
+        border-radius: 2px;
+    }
+    
+    .page-subtitle {
+        text-align: center;
+        color: #7f8c8d;
+        margin-bottom: 50px;
+        font-size: 18px;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+    
+    .contacts-container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 50px;
+        margin-top: 30px;
+    }
+    
+    @media (max-width: 768px) {
+        .contacts-container {
+            grid-template-columns: 1fr;
+            gap: 40px;
+        }
+    }
+    
+    .contact-info-section {
+        background: white;
+        border-radius: 12px;
+        padding: 40px;
+        box-shadow: var(--shadow);
+        transition: var(--transition);
+        height: fit-content;
+    }
+    
+    .contact-info-section:hover {
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+        transform: translateY(-5px);
+    }
+    
+    .form-section {
+        background: white;
+        border-radius: 12px;
+        padding: 40px;
+        box-shadow: var(--shadow);
+        transition: var(--transition);
+    }
+    
+    .form-section:hover {
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+        transform: translateY(-5px);
+    }
+    
+    .section-title {
+        font-size: 24px;
+        font-weight: 600;
+        margin-bottom: 30px;
+        color: var(--text-color);
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+    
+    .section-title i {
+        color: var(--accent-color);
+        font-size: 28px;
+    }
+    
+    .contact-methods {
+        display: flex;
+        flex-direction: column;
+        gap: 25px;
+    }
+    
+    .contact-method {
+        display: flex;
+        align-items: flex-start;
+        gap: 15px;
+        padding: 15px;
+        border-radius: 8px;
+        transition: var(--transition);
+    }
+    
+    .contact-method:hover {
+        background: var(--light-gray);
+        transform: translateX(5px);
+    }
+    
+    .contact-icon {
+        width: 50px;
+        height: 50px;
+        background: var(--accent-color);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 20px;
+        flex-shrink: 0;
+        transition: var(--transition);
+    }
+    
+    .contact-method:hover .contact-icon {
+        transform: scale(1.1);
+        background: var(--accent-hover);
+    }
+    
+    .contact-details h4 {
+        margin: 0 0 5px 0;
+        font-weight: 600;
+        color: var(--text-color);
+    }
+    
+    .contact-details p {
+        margin: 0;
+        color: #7f8c8d;
+        font-size: 16px;
+    }
+    
+    .contact-details a {
+        color: var(--accent-color);
+        text-decoration: none;
+        transition: var(--transition);
+    }
+    
+    .contact-details a:hover {
+        color: var(--accent-hover);
+        text-decoration: underline;
+    }
+    
+    .business-hours {
+        margin-top: 30px;
+        padding: 20px;
+        background: var(--light-gray);
+        border-radius: 8px;
+    }
+    
+    .business-hours h4 {
+        margin-bottom: 15px;
+        color: var(--text-color);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    
+    .hours-list {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+    
+    .hour-item {
+        display: flex;
+        justify-content: space-between;
+        padding: 5px 0;
+    }
+    
+    .day {
+        color: var(--text-color);
+        font-weight: 500;
+    }
+    
+    .time {
+        color: #7f8c8d;
+    }
+    
+    .form-group {
+        margin-bottom: 25px;
+        position: relative;
+    }
+    
+    .form-label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 600;
+        color: var(--text-color);
+        transition: var(--transition);
+    }
+    
+    .form-control {
+        width: 100%;
+        padding: 14px 16px;
+        border: 2px solid var(--border-color);
+        border-radius: 8px;
+        font-size: 16px;
+        transition: var(--transition);
+        background-color: white;
+        font-family: inherit;
+    }
+    
+    .form-control:focus {
+        outline: none;
+        border-color: var(--accent-color);
+        box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+        transform: translateY(-2px);
+    }
+    
+    .form-control:hover {
+        border-color: #bdc3c7;
+    }
+    
+    textarea.form-control {
+        resize: vertical;
+        min-height: 120px;
+    }
+    
+    .btn {
+        padding: 15px 30px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: var(--transition);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        font-size: 16px;
+        width: 100%;
+    }
+    
+    .btn-primary {
+        background-color: var(--accent-color);
+        color: white;
+    }
+    
+    .btn-primary:hover {
+        background-color: var(--accent-hover);
+        transform: translateY(-3px);
+        box-shadow: 0 6px 15px rgba(52, 152, 219, 0.3);
+    }
+    
+    .btn-primary:active {
+        transform: translateY(-1px);
+    }
+    
+    .map-placeholder {
+        margin-top: 40px;
+        background: var(--accent-color);
+        border-radius: 12px;
+        height: 200px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 18px;
+        gap: 15px;
+        transition: var(--transition);
+    }
+    
+    .map-placeholder:hover {
+        background: var(--accent-hover);
+        transform: translateY(-3px);
+    }
+    
+    .success-message {
+        display: none;
+        background: #2ecc71;
+        color: white;
+        padding: 15px 20px;
+        border-radius: 8px;
+        margin-top: 20px;
+        text-align: center;
+        animation: slideIn 0.5s ease;
+    }
+    
+    @keyframes slideIn {
+        from {
+            opacity: 0;
+            transform: translateY(-10px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    
+    .contact-info-section, .form-section {
+        animation: fadeInUp 0.6s ease forwards;
+    }
+    
+    .contact-info-section { animation-delay: 0.1s; }
+    .form-section { animation-delay: 0.2s; }
+    
+    .floating-label {
+        position: absolute;
+        top: -10px;
+        left: 12px;
+        background: white;
+        padding: 0 8px;
+        font-size: 12px;
+        color: var(--accent-color);
+        font-weight: 600;
+        opacity: 0;
+        transition: var(--transition);
+    }
+    
+    .form-control:focus + .floating-label {
+        opacity: 1;
+    }
+    
+    .contact-method:nth-child(1) { animation-delay: 0.3s; }
+    .contact-method:nth-child(2) { animation-delay: 0.4s; }
+    .contact-method:nth-child(3) { animation-delay: 0.5s; }
+</style>
+
+<div class="container my-5">
+    <h1 class="page-title">Свяжитесь с нами</h1>
+    <p class="page-subtitle">Мы всегда рады помочь вам с выбором автомобиля или запчастей. Свяжитесь с нами удобным для вас способом!</p>
+    
+    <div class="contacts-container">
+        <!-- Контактная информация -->
+        <div class="contact-info-section">
+            <h2 class="section-title">
+                <span>📞</span> Контактная информация
+            </h2>
+            
+            <div class="contact-methods">
+                <div class="contact-method">
+                    <div class="contact-icon">📞</div>
+                    <div class="contact-details">
+                        <h4>Телефон</h4>
+                        <p><a href="tel:+78001234567">+7 (800) 123-45-67</a></p>
+                        <p style="font-size: 14px; color: #95a5a6;">Бесплатный звонок по России</p>
+                    </div>
+                </div>
+                
+                <div class="contact-method">
+                    <div class="contact-icon">✉️</div>
+                    <div class="contact-details">
+                        <h4>Email</h4>
+                        <p><a href="mailto:info@mashina.ru">info@mashina.ru</a></p>
+                        <p style="font-size: 14px; color: #95a5a6;">Ответим в течение 24 часов</p>
+                    </div>
+                </div>
+                
+                <div class="contact-method">
+                    <div class="contact-icon">📍</div>
+                    <div class="contact-details">
+                        <h4>Адрес</h4>
+                        <p>г. Москва, ул. Автомобильная, д. 15</p>
+                        <p style="font-size: 14px; color: #95a5a6;">м. Автозаводская, 5 минут пешком</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="business-hours">
+                <h4>🕒 Часы работы</h4>
+                <div class="hours-list">
+                    <div class="hour-item">
+                        <span class="day">Понедельник - Пятница</span>
+                        <span class="time">9:00 - 20:00</span>
+                    </div>
+                    <div class="hour-item">
+                        <span class="day">Суббота</span>
+                        <span class="time">10:00 - 18:00</span>
+                    </div>
+                    <div class="hour-item">
+                        <span class="day">Воскресенье</span>
+                        <span class="time">10:00 - 16:00</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Форма обратной связи -->
+        <div class="form-section">
+            <h2 class="section-title">
+                <span>✍️</span> Напишите нам
+            </h2>
+            
+            <form id="contact-form">
+                <div class="form-group">
+                    <label for="name" class="form-label">Ваше имя</label>
+                    <input type="text" class="form-control" id="name" placeholder="Иван Иванов">
+                    <span class="floating-label">Ваше имя</span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email" class="form-label">Email адрес</label>
+                    <input type="email" class="form-control" id="email" placeholder="example@mail.ru">
+                    <span class="floating-label">Email адрес</span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone" class="form-label">Телефон (необязательно)</label>
+                    <input type="tel" class="form-control" id="phone" placeholder="+7 (XXX) XXX-XX-XX">
+                    <span class="floating-label">Телефон</span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="message" class="form-label">Сообщение</label>
+                    <textarea class="form-control" id="message" rows="5" placeholder="Расскажите, чем мы можем вам помочь..."></textarea>
+                    <span class="floating-label">Сообщение</span>
+                </div>
+                
+                <button type="submit" class="btn btn-primary">
+                    <span>🚀</span> Отправить сообщение
+                </button>
+                
+                <div id="success-message" class="success-message">
+                    ✅ Ваше сообщение успешно отправлено! Мы свяжемся с вами в ближайшее время.
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Карта -->
+    <div class="map-placeholder">
+        <span>🗺️</span>
+        <span>Мы находимся здесь - Карта будет загружена</span>
+    </div>
+</div>
+
+<script>
+    // Анимация отправки формы
+    document.getElementById('contact-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const btn = this.querySelector('button[type="submit"]');
+        const originalText = btn.innerHTML;
+        
+        // Анимация загрузки
+        btn.innerHTML = '<span>⏳</span> Отправка...';
+        btn.disabled = true;
+        
+        // Имитация отправки
+        setTimeout(() => {
+            // Показываем сообщение об успехе
+            document.getElementById('success-message').style.display = 'block';
+            
+            // Сбрасываем форму
+            this.reset();
+            
+            // Возвращаем кнопку в исходное состояние
+            btn.innerHTML = originalText;
+            btn.disabled = false;
+            
+            // Скрываем сообщение через 5 секунд
+            setTimeout(() => {
+                document.getElementById('success-message').style.display = 'none';
+            }, 5000);
+        }, 1500);
+    });
+    
+    // Добавляем анимацию при фокусе на поля ввода
+    document.querySelectorAll('.form-control').forEach(input => {
+        input.addEventListener('focus', function() {
+            this.parentElement.classList.add('focused');
+        });
+        
+        input.addEventListener('blur', function() {
+            if (this.value === '') {
+                this.parentElement.classList.remove('focused');
+            }
+        });
+    });
+</script>
+{% endblock %}

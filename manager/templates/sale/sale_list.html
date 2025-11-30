@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block title %}Продажи{% endblock %}
+{% block header %}{% include 'includes/header_manager.html' %}{% endblock %}
+{% block content %}
+<div class="container">
+    <h1 class="my-4">Продажи</h1>
+    <div class="row mb-3">
+        <div class="col-md-6">
+            <form method="get" class="input-group">
+                <input type="text" name="search" class="form-control" placeholder="Поиск по клиенту, VIN или номеру продажи" value="{{ request.GET.search }}">
+                <button type="submit" class="btn btn-primary">Найти</button>
+                <a href="{% url 'sale_list' %}" class="btn btn-secondary">Сбросить</a>
+            </form>
+        </div>
+        <div class="col-md-6 text-end">
+            <a href="{% url 'sale_create' %}" class="btn btn-primary">Добавить продажу</a>
+        </div>
+    </div>
+
+    {% if sales %}
+    <div class="list-group">
+        {% for sale in sales %}
+        <a href="{% url 'sale_detail' sale.pk %}" class="list-group-item list-group-item-action">
+            <div class="d-flex w-100 justify-content-between">
+                <h5 class="mb-1">Продажа #{{ sale.pk }} — {{ sale.customer.get_full_name|default:sale.customer.name }}</h5>
+                <small>{{ sale.date|date:'SHORT_DATE_FORMAT' }}</small>
+            </div>
+            <p class="mb-1">Сумма: {{ sale.total_amount }} | Статус: {{ sale.get_status_display }}</p>
+        </a>
+        {% endfor %}
+    </div>
+    {% else %}
+        <p class="alert alert-info">Продажи отсутствуют.</p>
+    {% endif %}
+</div>
+{% endblock %}

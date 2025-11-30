@@ -1,0 +1,514 @@
+<div class="product-card car-card">
+    <div class="card-image-section">
+        {% if car.image %}
+            <img src="{{ car.image.url }}" class="card-image" alt="{{ car.car_model.name }}">
+        {% else %}
+            <div class="card-image-placeholder">
+                <span class="car-icon">🚗</span>
+            </div>
+        {% endif %}
+        
+        <div class="card-badges">
+            {% if car.status == 'in_stock' %}
+                <span class="badge stock-badge">В наличии</span>
+            {% else %}
+                <span class="badge reserved-badge">{{ car.get_status_display }}</span>
+            {% endif %}
+            
+            {% if car.year %}
+                <span class="badge year-badge">{{ car.year }} год</span>
+            {% endif %}
+        </div>
+        
+        <div class="card-overlay">
+            <button class="btn-quick-view" data-product-id="{{ car.id }}">
+                <span>👁️</span> Быстрый просмотр
+            </button>
+        </div>
+    </div>
+
+    <div class="card-content">
+        <div class="card-header">
+            <h3 class="card-title">
+                {{ car.car_model.manufacturer.name }} {{ car.car_model.name }}
+            </h3>
+            <div class="card-rating">
+                <span class="stars">⭐️⭐️⭐️⭐️⭐️</span>
+                <span class="rating-text">(12 отзывов)</span>
+            </div>
+        </div>
+
+        <div class="card-specs">
+            <div class="spec-item">
+                <span class="spec-icon">🔢</span>
+                <span class="spec-text">VIN: {{ car.vin|default:"Не указан" }}</span>
+            </div>
+            {% if car.mileage %}
+            <div class="spec-item">
+                <span class="spec-icon">📊</span>
+                <span class="spec-text">{{ car.mileage }} км</span>
+            </div>
+            {% endif %}
+            {% if car.color %}
+            <div class="spec-item">
+                <span class="spec-icon">🎨</span>
+                <span class="spec-text">{{ car.color }}</span>
+            </div>
+            {% endif %}
+            {% if car.engine_type %}
+            <div class="spec-item">
+                <span class="spec-icon">⚙️</span>
+                <span class="spec-text">{{ car.engine_type }}</span>
+            </div>
+            {% endif %}
+        </div>
+
+        <div class="card-price">
+            <div class="price-main">{{ car.price }} ₽</div>
+            {% if car.old_price %}
+            <div class="price-old">{{ car.old_price }} ₽</div>
+            {% endif %}
+            <div class="price-monthly">
+                ≈ {{ car.monthly_payment }} ₽/мес
+            </div>
+        </div>
+
+        <div class="card-actions">
+            <a href="{% url 'product' car.id %}" class="btn btn-details">
+                <span>🔍</span> Подробнее
+            </a>
+            
+            {% if car.status == 'in_stock' %}
+                <button class="btn btn-cart add-to-cart"
+                        data-product-id="{{ car.id }}"
+                        data-type="car">
+                    <span class="cart-icon">🛒</span>
+                    В корзину
+                </button>
+            {% else %}
+                <div class="status-unavailable">
+                    <span class="status-icon">⏳</span>
+                    <span class="status-text">{{ car.get_status_display }}</span>
+                </div>
+            {% endif %}
+        </div>
+        
+        <div class="card-features">
+            <div class="feature">
+                <span class="feature-icon">🛡️</span>
+                <span class="feature-text">Гарантия</span>
+            </div>
+            <div class="feature">
+                <span class="feature-icon">🚚</span>
+                <span class="feature-text">Доставка</span>
+            </div>
+            <div class="feature">
+                <span class="feature-icon">📝</span>
+                <span class="feature-text">Рассрочка</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .product-card {
+        background: white;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        transition: all 0.3s ease;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        position: relative;
+    }
+    
+    .product-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+    }
+    
+    .card-image-section {
+        position: relative;
+        height: 200px;
+        overflow: hidden;
+        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    }
+    
+    .card-image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+    }
+    
+    .product-card:hover .card-image {
+        transform: scale(1.05);
+    }
+    
+    .card-image-placeholder {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+    }
+    
+    .car-icon {
+        font-size: 3rem;
+        opacity: 0.8;
+    }
+    
+    .card-badges {
+        position: absolute;
+        top: 12px;
+        left: 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        z-index: 2;
+    }
+    
+    .badge {
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+    
+    .stock-badge {
+        background: rgba(46, 204, 113, 0.95);
+        color: white;
+    }
+    
+    .reserved-badge {
+        background: rgba(243, 156, 18, 0.95);
+        color: white;
+    }
+    
+    .year-badge {
+        background: rgba(52, 152, 219, 0.95);
+        color: white;
+    }
+    
+    .card-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.7);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+    
+    .product-card:hover .card-overlay {
+        opacity: 1;
+    }
+    
+    .btn-quick-view {
+        background: white;
+        color: #2c3e50;
+        border: none;
+        padding: 12px 20px;
+        border-radius: 25px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    
+    .btn-quick-view:hover {
+        background: #3498db;
+        color: white;
+        transform: translateY(-2px);
+    }
+    
+    .card-content {
+        padding: 20px;
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+    }
+    
+    .card-header {
+        margin-bottom: 15px;
+    }
+    
+    .card-title {
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: #2c3e50;
+        margin: 0 0 8px 0;
+        line-height: 1.3;
+    }
+    
+    .card-rating {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    
+    .stars {
+        font-size: 0.9rem;
+    }
+    
+    .rating-text {
+        font-size: 0.8rem;
+        color: #7f8c8d;
+    }
+    
+    .card-specs {
+        margin: 15px 0;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+    
+    .spec-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 0.9rem;
+        color: #5d6d7e;
+    }
+    
+    .spec-icon {
+        width: 16px;
+        text-align: center;
+    }
+    
+    .spec-text {
+        flex: 1;
+    }
+    
+    .card-price {
+        margin: 15px 0;
+        padding: 15px;
+        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        border-radius: 10px;
+        text-align: center;
+    }
+    
+    .price-main {
+        font-size: 1.5rem;
+        font-weight: 800;
+        color: #3498db;
+        margin-bottom: 5px;
+    }
+    
+    .price-old {
+        font-size: 1rem;
+        color: #7f8c8d;
+        text-decoration: line-through;
+        margin-bottom: 8px;
+    }
+    
+    .price-monthly {
+        font-size: 0.9rem;
+        color: #2c3e50;
+        font-weight: 600;
+    }
+    
+    .card-actions {
+        display: flex;
+        gap: 10px;
+        margin: 15px 0;
+    }
+    
+    .btn {
+        padding: 12px 20px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        flex: 1;
+        text-decoration: none;
+        font-size: 0.9rem;
+    }
+    
+    .btn-details {
+        background: white;
+        color: #3498db;
+        border: 2px solid #3498db;
+    }
+    
+    .btn-details:hover {
+        background: #3498db;
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(52, 152, 219, 0.3);
+    }
+    
+    .btn-cart {
+        background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);
+        color: white;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .btn-cart:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(46, 204, 113, 0.3);
+    }
+    
+    .btn-cart::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+        transition: left 0.5s;
+    }
+    
+    .btn-cart:hover::before {
+        left: 100%;
+    }
+    
+    .cart-icon {
+        transition: transform 0.3s ease;
+    }
+    
+    .btn-cart:hover .cart-icon {
+        transform: scale(1.2);
+    }
+    
+    .status-unavailable {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 12px;
+        background: #f8f9fa;
+        border-radius: 8px;
+        color: #7f8c8d;
+        font-weight: 600;
+        flex: 1;
+    }
+    
+    .card-features {
+        display: flex;
+        justify-content: space-between;
+        margin-top: auto;
+        padding-top: 15px;
+        border-top: 1px solid #ecf0f1;
+    }
+    
+    .feature {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+        font-size: 0.75rem;
+        color: #7f8c8d;
+    }
+    
+    .feature-icon {
+        font-size: 1rem;
+    }
+    
+    .feature-text {
+        font-weight: 500;
+    }
+    
+    /* Анимации */
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    
+    .product-card {
+        animation: fadeInUp 0.6s ease;
+    }
+    
+    /* Адаптивность */
+    @media (max-width: 768px) {
+        .card-actions {
+            flex-direction: column;
+        }
+        
+        .card-features {
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .feature {
+            flex: 1;
+            min-width: 60px;
+        }
+    }
+</style>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Обработка добавления в корзину
+        document.querySelectorAll('.add-to-cart').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const productId = this.dataset.productId;
+                const type = this.dataset.type;
+                
+                // Анимация нажатия кнопки
+                this.style.transform = 'scale(0.95)';
+                const originalHTML = this.innerHTML;
+                this.innerHTML = '<span>⏳</span> Добавляем...';
+                
+                fetch("/add-to-cart/", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/x-www-form-urlencoded",
+                        "X-CSRFToken": "{{ csrf_token }}"
+                    },
+                    body: `product_id=${productId}&type=${type}`
+                })
+                .then(r => r.json())
+                .then(data => {
+                    if (data.status === "success") {
+                        this.innerHTML = '<span>✅</span> Добавлено!';
+                        setTimeout(() => {
+                            this.innerHTML = originalHTML;
+                            this.style.transform = '';
+                        }, 1500);
+                    } else {
+                        alert(data.message);
+                        this.innerHTML = originalHTML;
+                        this.style.transform = '';
+                    }
+                })
+                .catch(() => {
+                    this.innerHTML = originalHTML;
+                    this.style.transform = '';
+                });
+            });
+        });
+        
+        // Быстрый просмотр
+        document.querySelectorAll('.btn-quick-view').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const productId = this.dataset.productId;
+                // Здесь можно добавить логику быстрого просмотра
+                window.location.href = `/product/${productId}/`;
+            });
+        });
+    });
+</script>

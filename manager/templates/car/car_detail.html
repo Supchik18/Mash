@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}Автомобиль: {{ car.vin }}{% endblock %}
+{% block header %}{% include 'includes/header_manager.html' %}{% endblock %}
+{% block content %}
+<div class="container">
+    <h1 class="my-4">{{ car.car_model.name }} — {{ car.vin }}</h1>
+    <p><strong>Год:</strong> {{ car.year }}</p>
+    <p><strong>Пробег:</strong> {{ car.mileage }} км</p>
+    <p><strong>Цена:</strong> {{ car.price }}</p>
+    <p><strong>Статус:</strong> {{ car.get_status_display }}</p>
+    <p><strong>Описание:</strong> {{ car.description|default:'—' }}</p>
+
+    <a href="{% url 'car_update' car.pk %}" class="btn btn-warning">Редактировать</a>
+    <a href="{% url 'car_delete' car.pk %}" class="btn btn-danger">Удалить</a>
+    <a href="{% url 'car_list' %}" class="btn btn-secondary">Назад к списку</a>
+</div>
+{% endblock %}

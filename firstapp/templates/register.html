@@ -1,0 +1,584 @@
+{% extends 'base.html' %}
+{% block title %}Регистрация - МАШина{% endblock %}
+{% block content %}
+<style>
+    :root {
+        --primary-color: #FDF4E3;
+        --accent-color: #3498db;
+        --accent-hover: #2980b9;
+        --success-color: #2ecc71;
+        --text-color: #2c3e50;
+        --light-gray: #f8f9fa;
+        --border-color: #e9ecef;
+        --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        --transition: all 0.3s ease;
+        --gradient: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+    }
+    
+    body {
+        background-color: var(--primary-color);
+        color: var(--text-color);
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+    }
+    
+    .register-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 20px;
+        width: 100%;
+    }
+    
+    .register-wrapper {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        min-height: 700px;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+    }
+    
+    @media (max-width: 768px) {
+        .register-wrapper {
+            grid-template-columns: 1fr;
+        }
+        
+        .register-hero {
+            display: none;
+        }
+    }
+    
+    .register-form-section {
+        background: white;
+        padding: 60px 40px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+    
+    .register-hero {
+        background: var(--gradient);
+        padding: 60px 40px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        color: white;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .register-hero::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" opacity="0.1"><path d="M500,250c138,0,250,112,250,250S638,750,500,750S250,638,250,500S362,250,500,250z" fill="white"/></svg>') no-repeat center;
+        background-size: cover;
+    }
+    
+    .hero-content {
+        position: relative;
+        z-index: 2;
+    }
+    
+    .hero-car {
+        font-size: 4rem;
+        margin-bottom: 20px;
+        animation: float 3s ease-in-out infinite;
+    }
+    
+    @keyframes float {
+        0%, 100% {
+            transform: translateY(0px);
+        }
+        50% {
+            transform: translateY(-10px);
+        }
+    }
+    
+    .hero-title {
+        font-size: 2rem;
+        font-weight: 700;
+        margin-bottom: 15px;
+    }
+    
+    .hero-subtitle {
+        font-size: 1.1rem;
+        opacity: 0.9;
+        line-height: 1.6;
+        margin-bottom: 30px;
+    }
+    
+    .form-title {
+        font-size: 2.2rem;
+        font-weight: 700;
+        margin-bottom: 10px;
+        color: var(--text-color);
+        text-align: center;
+    }
+    
+    .form-subtitle {
+        text-align: center;
+        color: #7f8c8d;
+        margin-bottom: 40px;
+        font-size: 1.1rem;
+    }
+    
+    .register-form {
+        max-width: 400px;
+        margin: 0 auto;
+        width: 100%;
+    }
+    
+    .form-group {
+        margin-bottom: 25px;
+        position: relative;
+    }
+    
+    .form-label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 600;
+        color: var(--text-color);
+        transition: var(--transition);
+    }
+    
+    .form-control {
+        width: 100%;
+        padding: 14px 16px;
+        border: 2px solid var(--border-color);
+        border-radius: 10px;
+        font-size: 16px;
+        transition: var(--transition);
+        background-color: white;
+        font-family: inherit;
+    }
+    
+    .form-control:focus {
+        outline: none;
+        border-color: var(--accent-color);
+        box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+        transform: translateY(-2px);
+    }
+    
+    .form-control:hover {
+        border-color: #bdc3c7;
+    }
+    
+    .error-message {
+        color: #e74c3c;
+        font-size: 14px;
+        margin-top: 5px;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        animation: shake 0.5s ease-in-out;
+    }
+    
+    @keyframes shake {
+        0%, 100% { transform: translateX(0); }
+        25% { transform: translateX(-5px); }
+        75% { transform: translateX(5px); }
+    }
+    
+    .btn {
+        padding: 15px 30px;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: var(--transition);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        font-size: 16px;
+        width: 100%;
+        margin-top: 10px;
+    }
+    
+    .btn-primary {
+        background: var(--gradient);
+        color: white;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .btn-primary:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(52, 152, 219, 0.4);
+    }
+    
+    .btn-primary:active {
+        transform: translateY(-1px);
+    }
+    
+    .btn-primary::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+        transition: left 0.5s;
+    }
+    
+    .btn-primary:hover::before {
+        left: 100%;
+    }
+    
+    .login-link {
+        text-align: center;
+        margin-top: 30px;
+        color: #7f8c8d;
+    }
+    
+    .login-link a {
+        color: var(--accent-color);
+        text-decoration: none;
+        font-weight: 600;
+        transition: var(--transition);
+    }
+    
+    .login-link a:hover {
+        color: var(--accent-hover);
+        text-decoration: underline;
+    }
+    
+    .floating-label {
+        position: absolute;
+        top: -10px;
+        left: 12px;
+        background: white;
+        padding: 0 8px;
+        font-size: 12px;
+        color: var(--accent-color);
+        font-weight: 600;
+        opacity: 0;
+        transition: var(--transition);
+    }
+    
+    .form-control:focus + .floating-label {
+        opacity: 1;
+    }
+    
+    .form-icon {
+        position: absolute;
+        right: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #bdc3c7;
+        transition: var(--transition);
+    }
+    
+    .form-control:focus ~ .form-icon {
+        color: var(--accent-color);
+    }
+    
+    .password-strength {
+        margin-top: 8px;
+        height: 4px;
+        background: #ecf0f1;
+        border-radius: 2px;
+        overflow: hidden;
+        position: relative;
+    }
+    
+    .strength-bar {
+        height: 100%;
+        width: 0%;
+        transition: var(--transition);
+        border-radius: 2px;
+    }
+    
+    .strength-weak { background: #e74c3c; width: 33%; }
+    .strength-medium { background: #f39c12; width: 66%; }
+    .strength-strong { background: #2ecc71; width: 100%; }
+    
+    .password-hint {
+        font-size: 0.8rem;
+        color: #7f8c8d;
+        margin-top: 5px;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+    }
+    
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    
+    .register-form-section {
+        animation: fadeInUp 0.6s ease;
+    }
+    
+    .register-hero {
+        animation: fadeInUp 0.6s ease 0.2s both;
+    }
+    
+    .benefits-list {
+        margin-top: 30px;
+        text-align: left;
+    }
+    
+    .benefit-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 15px;
+        font-size: 0.95rem;
+        padding: 10px;
+        border-radius: 8px;
+        background: rgba(255,255,255,0.1);
+        transition: var(--transition);
+    }
+    
+    .benefit-item:hover {
+        background: rgba(255,255,255,0.2);
+        transform: translateX(5px);
+    }
+    
+    .benefit-icon {
+        width: 24px;
+        height: 24px;
+        background: rgba(255,255,255,0.2);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 12px;
+        flex-shrink: 0;
+    }
+    
+    .terms-agreement {
+        margin: 20px 0;
+        padding: 15px;
+        background: var(--light-gray);
+        border-radius: 8px;
+        font-size: 0.9rem;
+        color: #7f8c8d;
+    }
+    
+    .terms-checkbox {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        margin-bottom: 10px;
+    }
+    
+    .terms-checkbox input {
+        margin-top: 2px;
+    }
+    
+    .terms-text {
+        font-size: 0.85rem;
+        line-height: 1.4;
+    }
+    
+    .terms-text a {
+        color: var(--accent-color);
+        text-decoration: none;
+    }
+    
+    .terms-text a:hover {
+        text-decoration: underline;
+    }
+</style>
+
+<div class="register-container">
+    <div class="register-wrapper">
+        <!-- Левая часть - Форма -->
+        <div class="register-form-section">
+            <h1 class="form-title">Создать аккаунт</h1>
+            <p class="form-subtitle">Присоединяйтесь к сообществу МАШина</p>
+            
+            <form method="post" class="register-form" id="register-form">
+                {% csrf_token %}
+                {% for field in form %}
+                    <div class="form-group">
+                        <label for="{{ field.id_for_label }}" class="form-label">
+                            {{ field.label }}
+                        </label>
+                        <div style="position: relative;">
+                            {{ field }}
+                            <span class="form-icon">
+                                {% if field.name == 'username' %}👤{% endif %}
+                                {% if field.name == 'email' %}✉️{% endif %}
+                                {% if field.name == 'password1' or field.name == 'password2' %}🔒{% endif %}
+                                {% if field.name == 'first_name' %}📝{% endif %}
+                                {% if field.name == 'last_name' %}📝{% endif %}
+                            </span>
+                        </div>
+                        <span class="floating-label">{{ field.label }}</span>
+                        
+                        <!-- Индикатор сложности пароля -->
+                        {% if field.name == 'password1' %}
+                            <div class="password-strength">
+                                <div class="strength-bar" id="password-strength-bar"></div>
+                            </div>
+                            <div class="password-hint">
+                                <span>💡</span> Пароль должен содержать минимум 8 символов
+                            </div>
+                        {% endif %}
+                        
+                        {% if field.errors %}
+                            <div class="error-message">
+                                <span>⚠️</span> {{ field.errors }}
+                            </div>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+                
+                <!-- Соглашение с условиями -->
+                <div class="terms-agreement">
+                    <div class="terms-checkbox">
+                        <input type="checkbox" id="terms-agreement" required>
+                        <label for="terms-agreement" class="terms-text">
+                            Я соглашаюсь с <a href="/terms/">условиями использования</a> 
+                            и <a href="/privacy/">политикой конфиденциальности</a>
+                        </label>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn btn-primary" id="register-btn">
+                    <span>🚀</span> Создать аккаунт
+                </button>
+                
+                <div class="login-link">
+                    <p>Уже есть аккаунт? <a href="{% url 'login' %}">Войти</a></p>
+                </div>
+            </form>
+        </div>
+        
+        <!-- Правая часть - Герой -->
+        <div class="register-hero">
+            <div class="hero-content">
+                <div class="hero-car">🚗</div>
+                <h2 class="hero-title">Присоединяйтесь к МАШина!</h2>
+                <p class="hero-subtitle">
+                    Станьте частью нашего автомобильного сообщества. 
+                    Получите доступ к эксклюзивным предложениям и персональным скидкам.
+                </p>
+                
+                <div class="benefits-list">
+                    <div class="benefit-item">
+                        <span class="benefit-icon">🎯</span>
+                        <span>Персональные рекомендации</span>
+                    </div>
+                    <div class="benefit-item">
+                        <span class="benefit-icon">💰</span>
+                        <span>Специальные цены для участников</span>
+                    </div>
+                    <div class="benefit-item">
+                        <span class="benefit-icon">🚚</span>
+                        <span>Бесплатная доставка от 5000₽</span>
+                    </div>
+                    <div class="benefit-item">
+                        <span class="benefit-icon">⭐</span>
+                        <span>Накопительная система скидок</span>
+                    </div>
+                    <div class="benefit-item">
+                        <span class="benefit-icon">📦</span>
+                        <span>История всех ваших заказов</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Добавляем классы для стилизации полей формы
+    document.querySelectorAll('.form-control').forEach(input => {
+        // Добавляем стандартные классы к полям ввода
+        input.classList.add('form-control');
+        
+        // Анимация при фокусе
+        input.addEventListener('focus', function() {
+            this.parentElement.classList.add('focused');
+        });
+        
+        input.addEventListener('blur', function() {
+            if (this.value === '') {
+                this.parentElement.classList.remove('focused');
+            }
+        });
+        
+        // Проверяем заполненные поля при загрузке
+        if (input.value !== '') {
+            input.parentElement.classList.add('focused');
+        }
+        
+        // Индикатор сложности пароля
+        if (input.type === 'password' && input.name === 'password1') {
+            input.addEventListener('input', function() {
+                const password = this.value;
+                const strengthBar = document.getElementById('password-strength-bar');
+                let strength = 0;
+                
+                if (password.length >= 8) strength += 1;
+                if (password.match(/[a-z]/) && password.match(/[A-Z]/)) strength += 1;
+                if (password.match(/\d/)) strength += 1;
+                if (password.match(/[^a-zA-Z\d]/)) strength += 1;
+                
+                strengthBar.className = 'strength-bar';
+                if (strength === 1) strengthBar.classList.add('strength-weak');
+                else if (strength === 2) strengthBar.classList.add('strength-medium');
+                else if (strength >= 3) strengthBar.classList.add('strength-strong');
+            });
+        }
+    });
+    
+    // Анимация отправки формы
+    document.getElementById('register-form').addEventListener('submit', function(e) {
+        const termsChecked = document.getElementById('terms-agreement').checked;
+        const btn = document.getElementById('register-btn');
+        
+        if (!termsChecked) {
+            e.preventDefault();
+            alert('Пожалуйста, согласитесь с условиями использования');
+            return;
+        }
+        
+        const originalText = btn.innerHTML;
+        
+        // Анимация загрузки
+        btn.innerHTML = '<span>⏳</span> Создаем аккаунт...';
+        btn.disabled = true;
+        
+        // Через 3 секунды возвращаем исходное состояние (на случай ошибки)
+        setTimeout(() => {
+            btn.innerHTML = originalText;
+            btn.disabled = false;
+        }, 3000);
+    });
+    
+    // Добавляем placeholder для лучшего UX
+    document.addEventListener('DOMContentLoaded', function() {
+        const fields = document.querySelectorAll('.form-control');
+        
+        fields.forEach(field => {
+            if (!field.getAttribute('placeholder')) {
+                const label = field.previousElementSibling?.textContent;
+                if (label) {
+                    field.setAttribute('placeholder', `Введите ${label.toLowerCase()}`);
+                }
+            }
+        });
+    });
+</script>
+{% endblock %}
